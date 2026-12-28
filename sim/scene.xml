@@ -1,0 +1,36 @@
+<mujoco model="DN 150 | Squeeze, turn and relock">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="5"/>
+  <visual>
+    <global offwidth="1440" offheight="1080" azimuth="108" elevation="-21"/>
+    <headlight ambient=".32 .34 .38" diffuse=".31 .31 .31" specular=".24 .24 .24"/>
+    <quality shadowsize="4096" offsamples="4"/>
+    <map znear=".008" zfar="12"/>
+  </visual>
+  <asset>
+    <model name="panda" file="../assets/mujoco_menagerie/franka_emika_panda/panda.xml"/>
+    <texture type="skybox" builtin="gradient" rgb1=".075 .15 .245" rgb2=".64 .75 .87" width="512" height="512"/>
+    <texture name="lab-grid" type="2d" builtin="flat" width="128" height="128"
+             rgb1=".68 .70 .72" mark="edge" markrgb=".60 .625 .65"/>
+    <material name="worktop" texture="lab-grid" texuniform="true" texrepeat="10 10"
+              specular=".07" shininess=".18"/>
+    <material name="bench" rgba=".48 .54 .59 1" specular=".21" shininess=".33"/>
+    <material name="trim" rgba=".12 .18 .23 1"/>
+  </asset>
+  <worldbody>
+    <light pos="-.25 -.7 1.65" dir=".34 .45 -1" diffuse=".49 .47 .43" cutoff="50"/>
+    <light pos=".9 .8 1.35" dir="-.4 -.6 -1" diffuse=".25 .29 .34" castshadow="false"/>
+    <geom type="box" name="table" size=".65 .53 .028" pos=".30 0 -.028" material="worktop"/>
+    <geom type="box" size=".63 .51 .035" pos=".30 0 -.091" material="trim"/>
+    <!-- Low-profile mounting foot under the fixed valve. -->
+    <geom type="cylinder" size=".073 .005" pos=".54 .20 .005" material="trim"/>
+    <geom type="cylinder" size=".033 .009" pos=".54 .20 .019" material="bench"/>
+    <frame pos=".54 .20 .010">
+      <replicate count="4" euler="0 0 1.570796327">
+        <geom type="cylinder" size=".006 .003" pos=".056 0 .003" material="bench"/>
+      </replicate>
+    </frame>
+    <attach model="panda" body="link0" prefix="p_"/>
+    <frame name="valve_mount" pos=".54 .20 0" quat=".087155743 0 0 .996194698"/>
+  </worldbody>
+</mujoco>

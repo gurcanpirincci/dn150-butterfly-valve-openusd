@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+assets/mujoco_menagerie/
+sim/preview/
+MUJOCO_LOG.TXT
