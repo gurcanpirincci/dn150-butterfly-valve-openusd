@@ -40,7 +40,7 @@ def scene(isolate=False):
     spec.body('p_hand').add_site(name='tcp', pos=[0, 0, .103], size=[.002, 0, 0], group=3)
     model = spec.compile()
     # Keep Menagerie's 0..255 split tendon control and force limits. Tune its
-    # spring and damper for a rubber sleeve, with a nominal 8 N preload per finger.
+    # spring and damper for a rubber sleeve, with preload for continuous bilateral contact.
     finger = model.actuator('p_actuator8')
     finger.gainprm[0] = 1200 * .04 / 255
     finger.biasprm[1:3] = [-1200, -25]
@@ -94,7 +94,7 @@ class Planner:
         # Tool Y is vertical. Tool Z is tangent to the handle arc.
         rotation = np.array([[-c, 0, -s], [-s, 0, c], [0, 1., 0]])
         # Half-gap servo setpoint includes preload. Actual squeezed gap ~49 mm.
-        width = .04 - .029*squeeze
+        width = .04 - .033*squeeze
         return target, rotation, 255 * width/.04
 
     def solve(self, t):
@@ -199,7 +199,7 @@ def detent_test(model, data, reverse=False):
             if set(con.geom) == {tooth, lug}:
                 mj.mj_contactForce(model, probe, k, force)
                 reaction = max(reaction, force[0])
-    passed = max_travel < 5 and max_lift < .1 and reaction > 0 and not probe.warning.number.any()
+    passed = max_travel < .5 and max_lift < .1 and reaction > 0 and not probe.warning.number.any()
     label = '90° reverse lock' if reverse else 'A | 0° locked'
     print(f'{"PASS" if passed else "FAIL"} {label} | {sign*.15:+.2f} Nm, '
           f'max deviation {max_travel:.3f}°, lug/tooth peak {reaction:.2f} N')

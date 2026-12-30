@@ -1,0 +1,70 @@
+# Command: python scripts/mass_estimate.py 0.5
+Unbalanced columns omitted: 0 of 107773
+Disc, other metal, polymer (cm³) [223.94383989 140.63905123  49.19340338]
+kg
+2.927285630981833
+COM m
+[ 2.04045011e-02 -2.36458532e-05  2.12687587e-01]
+I kg m²
+[[ 3.34077739e-02 -1.38942854e-06 -9.05236403e-03]
+ [-1.38942854e-06  4.26101341e-02 -4.92553968e-06]
+ [-9.05236403e-03 -4.92553968e-06  9.42786391e-03]]
+principal [0.00639436 0.03644128 0.04261013] quaternion wxyz [-0.41302728 -0.41296285 -0.57392368  0.57400502]
+
+# Command: python scripts/mass_estimate.py 0.25
+Unbalanced columns omitted: 0 of 430995
+Disc, other metal, polymer (cm³) [223.9375886  140.38344916  49.26009012]
+kg
+2.925303124920883
+COM m
+[ 2.03521290e-02 -2.38284669e-05  2.12610364e-01]
+I kg m²
+[[ 3.33790999e-02 -1.39276498e-06 -9.03283142e-03]
+ [-1.39276498e-06  4.25586278e-02 -4.95148295e-06]
+ [-9.03283142e-03 -4.95148295e-06  9.40496697e-03]]
+principal [0.00638264 0.03640142 0.04255863] quaternion wxyz [-0.41315979 -0.41309509 -0.57382807  0.57391007]
+
+# Command: python scripts/verify_usda.py
+PASS OpenUSD (0, 25, 11) | Z up, metres, world mount, Z stem, Y latch, separate paddle and lug
+PASS MuJoCo 4.2.0 native import | 62 meshes, two passive hinges, 9 teeth, inertia sanity, spring return in zero gravity, no warnings
+
+# Command: python sim/run_demo.py --controls
+PASS A | 0° locked | +0.15 Nm, max deviation 0.465°, lug/tooth peak 24.03 N
+PASS B | finger-only squeeze, peak valve 0.0000°, peak latch deviation 0.0061°, final 0.0° / 0.0°, peak force 0.00 N
+PASS B | full robot isolated, peak valve 0.0000°, peak latch deviation 0.0061°, final 0.0° / 0.0°, peak force 0.00 N
+
+# Command: python sim/run_demo.py
+PASS 90° reverse lock | -0.15 Nm, max deviation 0.460°, lug/tooth peak 18.87 N
+PASS | pre-turn 0.006° / lift 8.655° | min lift 8.654°, min lug clearance 0.677 mm
+Peak summed normal force 24.97 N | sweep steps missing either contact 0 | unexpected contacts 0 | solver warnings 0
+Released and retracted True | final valve 89.808°, latch deviation 0.000°, locked True
+
+# Command: python sim/stress.py
+bare USD (diagnostic) 0.002 0 0 1.0
+ 0° |   +5 Nm | 7.472 s | peak 11.059 deg | lift 10.135 deg
+ 0° |   +8 Nm | 4.180 s | peak 10.300 deg | lift 9.131 deg
+ 0° | +100 Nm | 1.768 s | peak 12.059 deg | lift 10.139 deg
+90° |   -5 Nm | 7.472 s | peak 11.059 deg | lift 10.135 deg
+90° |   -8 Nm | 4.180 s | peak 10.300 deg | lift 9.131 deg
+90° | -100 Nm | 1.768 s | peak 12.059 deg | lift 10.139 deg
+scene options on USD 0.001 3 1 50.0
+ 0° |   +5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
+ 0° |   +8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
+ 0° | +100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
+90° |   -5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
+90° |   -8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
+90° | -100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
+full scene 0.001 3 1 50.0
+ 0° |   +5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
+ 0° |   +8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
+ 0° | +100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
+90° |   -5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
+90° |   -8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
+90° | -100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
+PASS configured lock (0° closed & 90° open), 1 s ramp + 15 s hold
+
+# Command: python sim/long_hold.py
+0 deg, +100 Nm: exceeded 10 deg at 130.900 s
+90 deg, -100 Nm: exceeded 10 deg at 130.900 s
+40 deg, +100 Nm: exceeded 10 deg at 130.900 s
+40 deg, -100 Nm: exceeded 10 deg at 130.900 s

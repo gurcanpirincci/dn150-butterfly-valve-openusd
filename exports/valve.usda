@@ -642,10 +642,10 @@ def Xform "Valve"
         apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
     )
     {
-        point3f physics:centerOfMass = (0.052, 0, 0.232)
-        float3 physics:diagonalInertia = (0.0085, 0.013, 0.0055)
-        float physics:mass = 0.6
-        quatf physics:principalAxes = (1, 0, 0, 0)
+        point3f physics:centerOfMass = (0.020352129, -0.0000238285, 0.21261036)
+        float3 physics:diagonalInertia = (0.00638264, 0.03640142, 0.04255863)
+        float physics:mass = 2.925303
+        quatf physics:principalAxes = (-0.4131598, -0.4130951, -0.57382804, 0.57391006)
         matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
         uniform token[] xformOpOrder = ["xformOp:transform"]
 

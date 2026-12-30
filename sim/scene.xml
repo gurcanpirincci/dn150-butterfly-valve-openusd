@@ -1,6 +1,6 @@
 <mujoco model="DN 150 | Squeeze, turn and relock">
   <compiler angle="radian" autolimits="true"/>
-  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="5"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="50"/>
   <visual>
     <global offwidth="1440" offheight="1080" azimuth="108" elevation="-21"/>
     <headlight ambient=".32 .34 .38" diffuse=".31 .31 .31" specular=".24 .24 .24"/>

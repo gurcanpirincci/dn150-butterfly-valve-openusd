@@ -66,6 +66,18 @@ def verify(path):
     np.testing.assert_allclose(model.jnt_stiffness, [0, .65])
     np.testing.assert_allclose(model.qpos_spring, [0, 0])
     np.testing.assert_allclose(model.body('/Valve/latch_link').mass, [.045])
+    # Inertia sanity across all three rigid bodies (positive-definite, triangle inequality, unit quat, COM in bbox)
+    for name in ('base_link', 'handle_link', 'latch_link'):
+        body = model.body('/Valve/' + name)
+        moments = np.sort(body.inertia)
+        check(moments[0] > 0 and moments[0] + moments[1] >= moments[2] - 1e-12,
+              f'Invalid principal inertia on {name}')
+        np.testing.assert_allclose(np.linalg.norm(body.iquat), 1.0, atol=1e-6)
+        prim = stage.GetPrimAtPath('/Valve/' + name)
+        pts = np.vstack([np.asarray(UsdGeom.Mesh(c).GetPointsAttr().Get(), float)
+                         for c in prim.GetChildren() if c.IsA(UsdGeom.Mesh)])
+        check(np.all((body.ipos >= pts.min(0) - 1e-6) & (body.ipos <= pts.max(0) + 1e-6)),
+              f'Center of mass outside visual bounding box on {name}')
     for deg in range(5, 90, 10):
         tooth = model.geom(f'/Valve/base_link/tooth_{deg:02}')
         check(tooth.contype[0] != 0, 'Missing detent collision')
@@ -79,7 +91,15 @@ def verify(path):
               'Missing latch collider')
     np.testing.assert_allclose(lug.pos, [.051, 0, .335])
     np.testing.assert_allclose(lug.size, [.003, .00205, .007])
-    np.testing.assert_allclose(model.body('/Valve/handle_link').mass, [.60])
+    moving = model.body('/Valve/handle_link')
+    np.testing.assert_allclose(moving.mass, [2.925303])
+    np.testing.assert_allclose(moving.ipos, [.020352129, -.0000238285, .212610364], atol=1e-8)
+    rotation = np.empty(9)
+    mj.mju_quat2Mat(rotation, moving.iquat)
+    R = rotation.reshape(3, 3)
+    np.testing.assert_allclose(R @ np.diag(moving.inertia) @ R.T,
+        [[.0333791, -.000001393, -.00903283], [-.000001393, .04255863, -.000004951],
+         [-.00903283, -.000004951, .00940497]], atol=3e-8)
     grip = model.geom('/Valve/handle_link/grip_contact')
     check(grip.type[0] == mj.mjtGeom.mjGEOM_CAPSULE and grip.contype[0] != 0 and
           grip.bodyid[0] == model.jnt_bodyid[0], 'Missing moving grip collider')
@@ -89,7 +109,7 @@ def verify(path):
     data = mj.MjData(model)
     mj.mj_forward(model, data)
     np.testing.assert_allclose(data.geom_xpos[grip.id], [.166, 0, .365])
-    np.testing.assert_allclose(data.geom_xmat[grip.id].reshape(3,3)[:,2], [1,0,0], atol=1e-6)
+    np.testing.assert_allclose(data.geom_xmat[grip.id].reshape(3, 3)[:, 2], [1, 0, 0], atol=1e-6)
     mj.mj_step(model, data, nstep=500)
     check(np.max(np.abs(data.qpos)) < 1e-4 and data.ncon == 0, 'Unstable idle valve')
     # Standalone load test. Disable gravity so only the spring can return the latch.
@@ -103,7 +123,7 @@ def verify(path):
     check(not data.warning.number.any() and np.max(np.abs(data.qpos)) < 1e-4,
           'Spring return failed or solver warning')
     print(f'PASS MuJoCo {mj.__version__} native import | {count} meshes, two passive hinges, '
-          '9 teeth, spring return in zero gravity, no warnings')
+          '9 teeth, inertia sanity, spring return in zero gravity, no warnings')
 
 
 if __name__ == '__main__':
