@@ -495,9 +495,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 5
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.04980973490458728, 0.004357787137382908, 0.328)
+            float xformOp:rotateZ = 0.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.049972707375, 0.003215177015, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_05_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 9.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.049771819291, 0.005511338317, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -512,9 +529,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 15
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.04829629131445342, 0.012940952255126037, 0.328)
+            float xformOp:rotateZ = 10.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.048655200032, 0.01184400082, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_15_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 19.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.048058639664, 0.014070394424, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -529,9 +563,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 25
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.0453153893518325, 0.021130913087034974, 0.328)
+            float xformOp:rotateZ = 20.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.045859329057, 0.020112950654, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_25_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 29.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.04488522259, 0.022201928715, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -546,9 +597,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 35
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.04095760221444959, 0.028678821817552304, 0.328)
+            float xformOp:rotateZ = 30.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.041670045575, 0.02777077866, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_35_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 39.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.04034799074, 0.029658868637, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -563,9 +631,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 45
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.03535533905932738, 0.035355339059327376, 0.328)
+            float xformOp:rotateZ = 40.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.036214638844, 0.034584805608, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_45_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 49.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.034584805608, 0.036214638844, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -580,9 +665,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 55
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.028678821817552304, 0.04095760221444959, 0.328)
+            float xformOp:rotateZ = 50.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.029658868637, 0.04034799074, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_55_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 59.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.02777077866, 0.041670045575, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -597,9 +699,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 65
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.021130913087034974, 0.0453153893518325, 0.328)
+            float xformOp:rotateZ = 60.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.022201928715, 0.04488522259, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_65_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 69.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.020112950654, 0.045859329057, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -614,9 +733,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 75
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.012940952255126037, 0.04829629131445342, 0.328)
+            float xformOp:rotateZ = 70.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.014070394424, 0.048058639664, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_75_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 79.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.01184400082, 0.048655200032, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -631,9 +767,26 @@ def Xform "Valve"
             uniform token purpose = "guide"
             double size = 1
             token visibility = "invisible"
-            float xformOp:rotateZ = 85
-            float3 xformOp:scale = (0.008, 0.00355, 0.006)
-            double3 xformOp:translate = (0.004357787137382907, 0.04980973490458728, 0.328)
+            float xformOp:rotateZ = 80.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.005511338317, 0.049771819291, 0.328)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "tooth_85_b" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MjcCollisionAPI"]
+        )
+        {
+            int mjc:group = 3
+            double[] mjc:solimp = [0.97, 0.999, 0.0002, 0.5, 2]
+            double[] mjc:solref = [0.003, 1]
+            bool physics:collisionEnabled = 1
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float xformOp:rotateZ = 89.5
+            float3 xformOp:scale = (0.008, 0.0016, 0.006)
+            double3 xformOp:translate = (0.003215177015, 0.049972707375, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
     }

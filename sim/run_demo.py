@@ -186,7 +186,8 @@ def detent_test(model, data, reverse=False):
     sign = -1 if reverse else 1
     index = model.joint(HINGE).dofadr[0]
     probe.qfrc_applied[index] = sign * .15
-    tooth = model.geom('v/Valve/base_link/tooth_' + ('85' if reverse else '05')).id
+    name = 'v/Valve/base_link/tooth_' + ('85' if reverse else '05')
+    teeth = {model.geom(name + suffix).id for suffix in ('', '_b')}
     lug = model.geom(LUG).id
     force = np.zeros(6)
     max_travel = max_lift = reaction = 0.
@@ -196,7 +197,7 @@ def detent_test(model, data, reverse=False):
         max_travel = max(max_travel, abs(angle - (90 if reverse else 0)))
         max_lift = max(max_lift, abs(lift))
         for k, con in enumerate(probe.contact):
-            if set(con.geom) == {tooth, lug}:
+            if lug in con.geom and teeth & set(con.geom):
                 mj.mj_contactForce(model, probe, k, force)
                 reaction = max(reaction, force[0])
     passed = max_travel < .5 and max_lift < .1 and reaction > 0 and not probe.warning.number.any()
