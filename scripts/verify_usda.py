@@ -79,11 +79,18 @@ def verify(path):
         check(np.all((body.ipos >= pts.min(0) - 1e-6) & (body.ipos <= pts.max(0) + 1e-6)),
               f'Center of mass outside visual bounding box on {name}')
     for deg in range(5, 90, 10):
-        tooth = model.geom(f'/Valve/base_link/tooth_{deg:02}')
-        check(tooth.contype[0] != 0, 'Missing detent collision')
         a = math.radians(deg)
-        np.testing.assert_allclose(tooth.pos, [.05*math.cos(a), .05*math.sin(a), .328], atol=1e-7)
-        np.testing.assert_allclose(tooth.size, [.004, .001775, .003])
+        radial, tangent = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
+        # Two thin boxes per tooth. Each outer face is square to the lug resting against it.
+        for side, suffix in ((-1, ''), (1, '_b')):
+            tooth = model.geom(f'/Valve/base_link/tooth_{deg:02}{suffix}')
+            check(tooth.contype[0] != 0, 'Missing detent collision')
+            yaw = math.radians(deg + side*4.5)
+            normal = side * np.array([-math.sin(yaw), math.cos(yaw)])
+            face = .05*radial + side*.00195*tangent
+            np.testing.assert_allclose(tooth.pos, [*(face - .0008*normal), .328], atol=1e-7)
+            np.testing.assert_allclose(tooth.size, [.004, .0008, .003])
+            np.testing.assert_allclose(tooth.quat, [math.cos(yaw/2), 0, 0, math.sin(yaw/2)], atol=1e-7)
     lug = model.geom('/Valve/latch_link/lug')
     paddle = model.geom('/Valve/latch_link/paddle')
     for geom in (lug, paddle):
@@ -123,7 +130,7 @@ def verify(path):
     check(not data.warning.number.any() and np.max(np.abs(data.qpos)) < 1e-4,
           'Spring return failed or solver warning')
     print(f'PASS MuJoCo {mj.__version__} native import | {count} meshes, two passive hinges, '
-          '9 teeth, inertia sanity, spring return in zero gravity, no warnings')
+          '9 teeth (2 boxes each), inertia sanity, spring return in zero gravity, no warnings')
 
 
 if __name__ == '__main__':
