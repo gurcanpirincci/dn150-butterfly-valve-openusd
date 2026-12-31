@@ -1,6 +1,7 @@
 """Sustained locked-detent torque sweep (no squeeze).
 
-Tests both closed (0 deg, +5/+8/+100 Nm) and open (90 deg, -5/-8/-100 Nm) end notches.
+Tests both closed (0 deg, +5/+8/+100 Nm) and open (90 deg, -5/-8/-100 Nm) end notches
+across bare MuJoCo defaults, configured standalone USD, and full Franka workbench scene.
 First passage beyond 10 degrees of travel from the starting notch is a notch escape.
 """
 import math
@@ -35,7 +36,7 @@ def test(model, full, start_deg, torque):
 
 if __name__ == '__main__':
     ok = True
-    for mode in ['bare USD (diagnostic)', 'scene options on USD', 'full scene']:
+    for mode in ['bare USD (MuJoCo defaults)', 'scene options on USD', 'full scene']:
         full = mode == 'full scene'
         model = demo.scene() if full else mj.MjSpec.from_file(str(demo.ASSET)).compile()
         if mode == 'scene options on USD':
@@ -45,9 +46,7 @@ if __name__ == '__main__':
         print(mode, model.opt.timestep, model.opt.integrator, model.opt.cone, model.opt.impratio)
         for start_deg, torques in [(0, (5, 8, 100)), (90, (-5, -8, -100))]:
             for torque in torques:
-                passed = test(model, full, start_deg, torque)
-                if not mode.startswith('bare'):
-                    ok &= passed
+                ok &= test(model, full, start_deg, torque)
     if not ok:
-        raise SystemExit('Configured lock exceeded travel or lift envelope')
-    print('PASS configured lock (0° closed & 90° open), 1 s ramp + 15 s hold')
+        raise SystemExit('Locked detent exceeded travel or lift envelope')
+    print('PASS all 18 trials (bare defaults, configured USD & full scene), 1 s ramp + 15 s hold')

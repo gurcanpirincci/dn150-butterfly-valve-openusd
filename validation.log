@@ -26,45 +26,52 @@ principal [0.00638264 0.03640142 0.04255863] quaternion wxyz [-0.41315979 -0.413
 
 # Command: python scripts/verify_usda.py
 PASS OpenUSD (0, 25, 11) | Z up, metres, world mount, Z stem, Y latch, separate paddle and lug
-PASS MuJoCo 4.2.0 native import | 62 meshes, two passive hinges, 9 teeth, inertia sanity, spring return in zero gravity, no warnings
+PASS MuJoCo 4.2.0 native import | 62 meshes, two passive hinges, 9 teeth (2 boxes each), inertia sanity, spring return in zero gravity, no warnings
 
 # Command: python sim/run_demo.py --controls
-PASS A | 0° locked | +0.15 Nm, max deviation 0.465°, lug/tooth peak 24.03 N
+PASS A | 0° locked | +0.15 Nm, max deviation 0.439°, lug/tooth peak 23.19 N
 PASS B | finger-only squeeze, peak valve 0.0000°, peak latch deviation 0.0061°, final 0.0° / 0.0°, peak force 0.00 N
 PASS B | full robot isolated, peak valve 0.0000°, peak latch deviation 0.0061°, final 0.0° / 0.0°, peak force 0.00 N
 
 # Command: python sim/run_demo.py
-PASS 90° reverse lock | -0.15 Nm, max deviation 0.460°, lug/tooth peak 18.87 N
+PASS 90° reverse lock | -0.15 Nm, max deviation 0.437°, lug/tooth peak 12.16 N
 PASS | pre-turn 0.006° / lift 8.655° | min lift 8.654°, min lug clearance 0.677 mm
 Peak summed normal force 24.97 N | sweep steps missing either contact 0 | unexpected contacts 0 | solver warnings 0
 Released and retracted True | final valve 89.808°, latch deviation 0.000°, locked True
 
 # Command: python sim/stress.py
-bare USD (diagnostic) 0.002 0 0 1.0
- 0° |   +5 Nm | 7.472 s | peak 11.059 deg | lift 10.135 deg
- 0° |   +8 Nm | 4.180 s | peak 10.300 deg | lift 9.131 deg
- 0° | +100 Nm | 1.768 s | peak 12.059 deg | lift 10.139 deg
-90° |   -5 Nm | 7.472 s | peak 11.059 deg | lift 10.135 deg
-90° |   -8 Nm | 4.180 s | peak 10.300 deg | lift 9.131 deg
-90° | -100 Nm | 1.768 s | peak 12.059 deg | lift 10.139 deg
+bare USD (MuJoCo defaults) 0.002 0 0 1.0
+ 0° |   +5 Nm | 16.000 s | peak 0.489 deg | lift 0.019 deg
+ 0° |   +8 Nm | 16.000 s | peak 0.511 deg | lift 0.019 deg
+ 0° | +100 Nm | 16.000 s | peak 0.599 deg | lift 0.019 deg
+90° |   -5 Nm | 16.000 s | peak 0.489 deg | lift 0.019 deg
+90° |   -8 Nm | 16.000 s | peak 0.511 deg | lift 0.019 deg
+90° | -100 Nm | 16.000 s | peak 0.599 deg | lift 0.019 deg
 scene options on USD 0.001 3 1 50.0
- 0° |   +5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
- 0° |   +8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
- 0° | +100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
-90° |   -5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
-90° |   -8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
-90° | -100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
+ 0° |   +5 Nm | 16.000 s | peak 0.464 deg | lift 0.006 deg
+ 0° |   +8 Nm | 16.000 s | peak 0.484 deg | lift 0.006 deg
+ 0° | +100 Nm | 16.000 s | peak 0.582 deg | lift 0.006 deg
+90° |   -5 Nm | 16.000 s | peak 0.464 deg | lift 0.006 deg
+90° |   -8 Nm | 16.000 s | peak 0.484 deg | lift 0.006 deg
+90° | -100 Nm | 16.000 s | peak 0.582 deg | lift 0.006 deg
 full scene 0.001 3 1 50.0
- 0° |   +5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
- 0° |   +8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
- 0° | +100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
-90° |   -5 Nm | 16.000 s | peak 0.526 deg | lift 0.236 deg
-90° |   -8 Nm | 16.000 s | peak 0.567 deg | lift 0.345 deg
-90° | -100 Nm | 16.000 s | peak 0.671 deg | lift 0.772 deg
-PASS configured lock (0° closed & 90° open), 1 s ramp + 15 s hold
+ 0° |   +5 Nm | 16.000 s | peak 0.464 deg | lift 0.006 deg
+ 0° |   +8 Nm | 16.000 s | peak 0.484 deg | lift 0.006 deg
+ 0° | +100 Nm | 16.000 s | peak 0.582 deg | lift 0.006 deg
+90° |   -5 Nm | 16.000 s | peak 0.464 deg | lift 0.006 deg
+90° |   -8 Nm | 16.000 s | peak 0.484 deg | lift 0.006 deg
+90° | -100 Nm | 16.000 s | peak 0.582 deg | lift 0.006 deg
+PASS all 18 trials (bare defaults, configured USD & full scene), 1 s ramp + 15 s hold
 
 # Command: python sim/long_hold.py
-0 deg, +100 Nm: exceeded 10 deg at 130.900 s
-90 deg, -100 Nm: exceeded 10 deg at 130.900 s
-40 deg, +100 Nm: exceeded 10 deg at 130.900 s
-40 deg, -100 Nm: exceeded 10 deg at 130.900 s
+=== bare USD (MuJoCo defaults) ===
+ 0 deg, +100 Nm: held 180.000 s | peak travel 0.599 deg | peak lift 0.019 deg
+90 deg, -100 Nm: held 180.000 s | peak travel 0.599 deg | peak lift 0.019 deg
+40 deg, +100 Nm: held 180.000 s | peak travel 0.599 deg | peak lift 0.019 deg
+40 deg, -100 Nm: held 180.000 s | peak travel 0.599 deg | peak lift 0.019 deg
+=== documented scene options ===
+ 0 deg, +100 Nm: held 180.000 s | peak travel 0.582 deg | peak lift 0.006 deg
+90 deg, -100 Nm: held 180.000 s | peak travel 0.582 deg | peak lift 0.006 deg
+40 deg, +100 Nm: held 180.000 s | peak travel 0.582 deg | peak lift 0.006 deg
+40 deg, -100 Nm: held 180.000 s | peak travel 0.582 deg | peak lift 0.006 deg
+PASS extended 180 s drift check (8/8 trials, defaults & documented options)

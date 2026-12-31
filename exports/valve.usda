@@ -497,7 +497,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 0.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.049972707375, 0.003215177015, 0.328)
+            double3 xformOp:translate = (0.04997270737454652, 0.0032151770145553414, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -514,7 +514,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 9.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.049771819291, 0.005511338317, 0.328)
+            double3 xformOp:translate = (0.04977181929091789, 0.005511338317432027, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -531,7 +531,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 10.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.048655200032, 0.01184400082, 0.328)
+            double3 xformOp:translate = (0.04865520003200961, 0.011844000819913518, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -548,7 +548,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 19.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.048058639664, 0.014070394424, 0.328)
+            double3 xformOp:translate = (0.048058639663890526, 0.014070394423515977, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -565,7 +565,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 20.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.045859329057, 0.020112950654, 0.328)
+            double3 xformOp:translate = (0.04585932905721929, 0.020112950653712224, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -582,7 +582,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 29.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.04488522259, 0.022201928715, 0.328)
+            double3 xformOp:translate = (0.04488522258952091, 0.02220192871500452, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -599,7 +599,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 30.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.041670045575, 0.02777077866, 0.328)
+            double3 xformOp:translate = (0.04167004557496557, 0.027770778659541993, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -616,7 +616,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 39.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.04034799074, 0.029658868637, 0.328)
+            double3 xformOp:translate = (0.040347990739787266, 0.02965886863720566, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -633,7 +633,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 40.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.036214638844, 0.034584805608, 0.328)
+            double3 xformOp:translate = (0.036214638843977, 0.034584805608493634, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -650,7 +650,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 49.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.034584805608, 0.036214638844, 0.328)
+            double3 xformOp:translate = (0.03458480560849364, 0.03621463884397699, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -667,7 +667,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 50.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.029658868637, 0.04034799074, 0.328)
+            double3 xformOp:translate = (0.02965886863720566, 0.040347990739787266, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -684,7 +684,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 59.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.02777077866, 0.041670045575, 0.328)
+            double3 xformOp:translate = (0.027770778659541993, 0.04167004557496557, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -701,7 +701,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 60.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.022201928715, 0.04488522259, 0.328)
+            double3 xformOp:translate = (0.02220192871500452, 0.04488522258952091, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -718,7 +718,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 69.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.020112950654, 0.045859329057, 0.328)
+            double3 xformOp:translate = (0.020112950653712224, 0.04585932905721929, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -735,7 +735,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 70.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.014070394424, 0.048058639664, 0.328)
+            double3 xformOp:translate = (0.014070394423515977, 0.048058639663890526, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -752,7 +752,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 79.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.01184400082, 0.048655200032, 0.328)
+            double3 xformOp:translate = (0.011844000819913518, 0.04865520003200961, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -769,7 +769,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 80.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.005511338317, 0.049771819291, 0.328)
+            double3 xformOp:translate = (0.005511338317432026, 0.04977181929091789, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
 
@@ -786,7 +786,7 @@ def Xform "Valve"
             token visibility = "invisible"
             float xformOp:rotateZ = 89.5
             float3 xformOp:scale = (0.008, 0.0016, 0.006)
-            double3 xformOp:translate = (0.003215177015, 0.049972707375, 0.328)
+            double3 xformOp:translate = (0.0032151770145553405, 0.04997270737454652, 0.328)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
         }
     }

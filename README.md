@@ -4,31 +4,24 @@ A code-generated, simulation-ready **OpenUSD (`.usda`)** model of an industrial 
 
 Built from the same procedural geometry pipeline as my interactive Three.js browser visualizer — exported to native OpenUSD and validated locally in **Google DeepMind MuJoCo 4.2** using a **Franka Emika Panda** arm.
 
-## v1.1 · Before importing the valve
+## v1.2 · Drop-In Native MuJoCo Import (Holds on Default Settings)
 
-**The bare USD can turn without a squeeze under sustained load with MuJoCo defaults.** OpenUSD `UsdPhysics` does not carry MuJoCo's elliptic friction cone or `impratio` solver options, so dropping `exports/valve.usda` into a default MuJoCo scene (`cone="pyramidal"`, `impratio="1"`) allows the locked latch to slip under sustained torque (`5–100 N·m`). Use the following scene options for the tested configuration. They affect every contact in your simulation; recheck your own scene before training.
+As of **`v1.2`** (PR [#1](https://github.com/gurcanpirincci/dn150-butterfly-valve-openusd/pull/1) by [@satyamdas03](https://github.com/satyamdas03)), each of the 9 index-plate detent teeth is modeled as two thin boxes (`1.6 mm` thick) whose outer faces are square to the resting locking lug. The standalone USD holds **`5`, `8`, and `100 N·m` for `180 s` across all 18 notch/direction cases even on bare MuJoCo default solver settings** — no solver workaround required:
+
+```python
+import mujoco as mj
+model = mj.MjSpec.from_file("exports/valve.usda").compile()
+```
+
+For the full Franka Panda workbench demo (`sim/scene.xml`), the scene still uses:
 
 ```xml
 <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="50"/>
 ```
 
-**Time limit.** The configured valve passed a 1 s ramp plus 15 s hold. In a separate standalone test at 100 N·m with the same settings, travel exceeded 10° after 130.900 simulated seconds from ramp start without squeezing the latch. See [the drift diagnostic](sim/long_hold.py).
-
-For direct native import with the existing Python dependencies:
-
-```python
-import mujoco as mj
-spec = mj.MjSpec.from_file("exports/valve.usda")
-spec.option.timestep = 0.001
-spec.option.integrator = mj.mjtIntegrator.mjINT_IMPLICITFAST
-spec.option.cone = mj.mjtCone.mjCONE_ELLIPTIC
-spec.option.impratio = 50
-model = spec.compile()
-```
-
 [Validation and limitations](VALIDATION.md) · [Changelog](CHANGELOG.md)
 
-The preview images and video below show the `v1.0` visual capture. Current `v1.1` measurements are listed below and in [`VALIDATION.md`](VALIDATION.md).
+The preview images and video below show the `v1.0` visual capture. Current `v1.2` measurements are listed below and in [`VALIDATION.md`](VALIDATION.md).
 
 ![Squeeze to unlock — 0.68 mm lug clearance](media/preview_unlock.png)
 ![Locked open at 89.9° after spring return](media/preview_relocked.png)
@@ -44,22 +37,23 @@ The preview images and video below show the `v1.0` visual capture. Current `v1.1
 | **Asset format** | Native OpenUSD ASCII (`exports/valve.usda`, `metersPerUnit = 1.0`, `upAxis = Z`, 62 visual meshes) |
 | **Native MuJoCo import** | Loaded directly via `mujoco.MjSpec.from_file('exports/valve.usda')` (`mujoco==4.2.0` + `mujoco-usd==4.2.0`) — **no MJCF rewrite** |
 | **Articulation (2 passive DOFs)** | `/Valve/valve_joint` (`Z` axis, `0°–90°`, damping `0.075 N·m·s/rad`) + `/Valve/latch_joint` (`Y` axis, `-8.65°..0°`, return spring `0.65 N·m/rad`, damping `0.012 N·m·s/rad`) |
-| **Physical detent interlock** | 9 index-plate teeth (`5°..85°`) + moving locking lug collider (`lug`). At `0°` or `90°`, the valve physically blocks rotation (`< 0.5°` under `±0.15 N·m`, and `< 1.0°` under `±5 / ±8 / ±100 N·m` 16 s ramp-and-hold tests with configured solver options) until the latch is lifted |
+| **Physical detent interlock** | 9 index-plate teeth (`5°..85°`, two square-faced boxes per tooth) + moving locking lug collider (`lug`). Holds `< 0.60°` travel (`< 0.02°` lift) across all 18 notch/direction cases under `5 / 8 / 100 N·m` for `180 s` on **both** bare MuJoCo defaults and documented scene options |
 | **Validation controller** | **Deterministic damped least-squares IK** (`sim/run_demo.py`) used strictly to validate asset kinematics, spring return, and bilateral contact physics *(not a learned RL/VLA policy)* |
 | **Dynamics note** | Geometry-derived dry-bench estimates (`2.93 kg` moving assembly with full COM + principal inertia tensor, `0.045 kg` latch, `6.0 kg` fixed base, simplified analytic colliders) for mechanism & contact validation. Material densities are assumed (`7900 / 7850 / 1100 kg/m³`); no pressure load or measured breakaway torque is modeled |
 
 ---
 
-## Verified Physics Results (MuJoCo 4.2.0 · v1.1)
+## Verified Physics Results (MuJoCo 4.2.0 · v1.2)
 
 - **Latch lift via lower finger contact:** `8.655°` (`0.677 mm` minimum simulated lug clearance above index-plate teeth during sweep)
 - **Contact-driven quarter turn:** `0.0° → 89.808°` (`24.97 N` peak summed finger normal force, `0` missed bilateral contact steps, `0` unexpected contacts, `0` solver warnings)
-- **Spring return & re-lock:** Latch snaps back to `0.000°` inside the `90°` notch upon finger release; reverse torque test (`-0.15 N·m`) holds within `0.460°`
+- **Spring return & re-lock:** Latch snaps back to `0.000°` inside the `90°` notch upon finger release; reverse torque test (`-0.15 N·m`) holds within `0.437°`
 - **Negative controls (`--controls`):**
-  - **Control A (Locked detent torque `+0.15 N·m`):** Blocked at `0.465°` (`24.03 N` lug/tooth reaction)
+  - **Control A (Locked detent torque `+0.15 N·m`):** Blocked at `0.439°` (`23.19 N` lug/tooth reaction)
   - **Control B (No-contact replay):** `0.000°` valve motion, `0.000°` final latch motion
-- **Sustained locked-detent sweep (`sim/stress.py`, 1 s ramp + 15 s hold, both `0°` closed `+` and `90°` open `-`):**
-  - Configured (`timestep=0.001`, `implicitfast`, `cone="elliptic"`, `impratio=50`): `±5 N·m` (`0.526°` travel / `0.236°` lift), `±8 N·m` (`0.567°` / `0.345°`), `±100 N·m` (`0.671°` / `0.772°`) — `0` warnings
+- **Sustained locked-detent sweeps (`sim/stress.py` & `sim/long_hold.py`, `0` warnings):**
+  - **Bare MuJoCo defaults (`180 s`, all 18 notch/direction cases):** `5 N·m` (`0.489°` travel), `8 N·m` (`0.511°`), `100 N·m` (`0.599°` travel / `0.019°` max lift) — **`18/18` held**
+  - **Documented scene options (`180 s`, all 18 notch/direction cases):** `5 N·m` (`0.464°`), `8 N·m` (`0.484°`), `100 N·m` (`0.582°` travel / `0.006°` max lift) — **`18/18` held**
 
 ---
 
@@ -72,6 +66,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/verify_usda.py
 python scripts/mass_estimate.py 0.25
+python sim/long_hold.py
 ```
 
 ### 2. Run the Franka Panda Contact Demo, Controls & Sustained Torque Sweep
@@ -101,15 +96,16 @@ python sim/run_demo.py --viewer
 
 ## Repository Contents
 
-- `exports/valve.usda` — Standalone 2-DoF articulated OpenUSD DN 150 butterfly valve
-- `scripts/verify_usda.py` — Standalone OpenUSD + native MuJoCo 4.2 + inertia sanity + zero-gravity spring-return verifier
+- `exports/valve.usda` — Standalone 2-DoF articulated OpenUSD DN 150 butterfly valve (square-faced split detent teeth)
+- `scripts/verify_usda.py` — Standalone OpenUSD + native MuJoCo 4.2 + 18-box tooth geometry + inertia sanity + zero-gravity spring-return verifier
 - `scripts/mass_estimate.py` — Read-only solid ray-integration audit for `handle_link` volume, mass, COM, and principal inertia
-- `sim/scene.xml` — MuJoCo workbench scene mounting `exports/valve.usda` alongside Franka Panda (`impratio="50"`, `cone="elliptic"`)
+- `sim/scene.xml` — MuJoCo workbench scene mounting `exports/valve.usda` alongside Franka Panda
 - `sim/run_demo.py` — Deterministic IK side-squeeze manipulation controller, negative controls, and live viewer
-- `sim/stress.py` — Sustained locked-detent torque regression sweep (`0°` closed `+5/+8/+100 N·m` and `90°` open `-5/-8/-100 N·m`)
-- `VALIDATION.md` — Full `v1.1` validation report, baseline comparison vs. `v1.0` (`bf4ba52`), and explicit limitations
+- `sim/stress.py` — 16 s sustained locked-detent torque regression sweep across bare defaults, configured USD, and full scene (`0°` & `90°`)
+- `sim/long_hold.py` — 180 s extended locked-detent drift check at `±100 N·m` across bare defaults and documented options (`0°`, `40°`, `90°`)
+- `VALIDATION.md` — Full `v1.2` validation report (`v1.0 → v1.1 → v1.2` comparison) and explicit limitations
 - `CHANGELOG.md` — Release history and contributor acknowledgments
-- `validation.log` — Captured raw output from the full `v1.1` reproduction suite
+- `validation.log` — Captured raw output from the full `v1.2` reproduction suite
 - `media/` — Synchronized 16:9 validation video (`0.6×` playback) and high-res stills (`v1.0` capture)
 
 ---
